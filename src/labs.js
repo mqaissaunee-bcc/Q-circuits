@@ -479,6 +479,20 @@ function makeContext(state, result, ref) {
 
 const sameNum = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= Math.max(1e-12, Math.abs(b) * 1e-6);
 
+/**
+ * The sheet's one 74154, whatever it is called. Lab 13B used to look for a
+ * part named U1, which failed a correct circuit three times over whenever
+ * the decoder was not the first U-part placed (it is then U2 to U17), was
+ * named U5 as the handout's parts list has it, or shared the name U1 with
+ * an inverter. There is only one decoder in the lab, so its type finds it.
+ */
+function the74154(ctx) {
+  const all = ctx.real.filter((c) => c.type === "DEC154");
+  if (!all.length) return { part: null, why: "there is no 74154 decoder on the sheet yet" };
+  if (all.length > 1) return { part: null, why: `there are ${all.length} 74154 decoders on the sheet; the lab uses one` };
+  return { part: all[0], why: "" };
+}
+
 const K = {
   /** The sheet title names the lab, e.g. "LAB 06A". */
   title(code) {
@@ -2399,7 +2413,7 @@ const ELEC101 = [
     summary: "A 74154 decoder sends the multiplexed signal back out to one of sixteen lines. Its outputs are active low, so each passes through a 7404 before it joins the data bus.",
     tasks: [
       "Type LAB 13B in the circuit name box.",
-      "Place a 74154 decoder, U1. Wire its A, B, C and D inputs to wires named S0, S1, S2 and S3.",
+      "Place a 74154 decoder. The handout's figure calls it U1, but any name will do. Wire its A, B, C and D inputs to wires named S0, S1, S2 and S3.",
       "Place a Port, rotate it 180° so it points right, name it MUXInput, and wire it to both Ḡ1 and Ḡ2.",
       "Place sixteen 7404 inverters, one per output. The handout names them U2A–U2F, U3A–U3F and U4A–U4D; standing them upright (press O) keeps the drawing narrow, as the handout's does.",
       "Wire each output Yk to its own inverter, and each inverter's output to a wire named Dk.",
@@ -2411,20 +2425,43 @@ const ELEC101 = [
     checks: [
       K.title("13B"),
       {
-        label: "U1 is a 74154, with sixteen 7404 inverters",
+        label: "There is one 74154, with sixteen 7404 inverters",
         test: (ctx) => {
-          const u = ctx.part("U1");
+          const found = the74154(ctx);
+          if (!found.part) return { pass: false, detail: found.why };
           const n = ctx.count("INV");
-          if (!u || u.type !== "DEC154") return { pass: false, detail: "U1 should be a 74154 decoder" };
           return { pass: n === 16, detail: `there ${n === 1 ? "is" : "are"} ${n} inverter${n === 1 ? "" : "s"}` };
         }
       },
-      K.pins("U1", { 0: "S0", 1: "S1", 2: "S2", 3: "S3", 4: "MUXInput", 5: "MUXInput" }, "A–D are S0–S3, and both enables are on MUXInput"),
+      {
+        label: "A–D are S0–S3, and both enables are on MUXInput",
+        test: (ctx) => {
+          const { part: u, why } = the74154(ctx);
+          if (!u) return { pass: false, detail: why };
+          const nodes = nodesFor(u, ctx.net);
+          const names = PARTS.DEC154.pinNames;
+          // The lab's tasks say S0–S3; the handout's own text says A0–A3.
+          // Either set is the student following an instruction.
+          const sets = [["S0", "S1", "S2", "S3"], ["A0", "A1", "A2", "A3"]];
+          const fits = (set) => set.every((name, i) => ctx.named(name) !== undefined && nodes[i] === ctx.named(name));
+          if (!sets.some(fits)) {
+            const i = sets[0].findIndex((name, k) => nodes[k] !== ctx.named(name) || ctx.named(name) === undefined);
+            return { pass: false, detail: `the 74154's ${names[i]} should be on ${sets[0][i]}; it is on ${ctx.describeNode(nodes[i])}` };
+          }
+          const mux = ctx.named("MUXInput");
+          for (const i of [4, 5]) {
+            if (mux === undefined || nodes[i] !== mux) {
+              return { pass: false, detail: `the 74154's ${names[i]} should be on MUXInput; it is on ${ctx.describeNode(nodes[i])}` };
+            }
+          }
+          return { pass: true, detail: "" };
+        }
+      },
       {
         label: "Each output Yk passes through its own inverter to Dk",
         test: (ctx) => {
-          const u = ctx.part("U1");
-          if (!u) return { pass: false, detail: "there is no U1" };
+          const { part: u, why } = the74154(ctx);
+          if (!u) return { pass: false, detail: why };
           const nodes = nodesFor(u, ctx.net);
           const invs = ctx.real.filter((c) => c.type === "INV").map((c) => nodesFor(c, ctx.net));
           for (let k = 0; k < 16; k++) {

@@ -806,6 +806,30 @@ const swap13b = await page.evaluate(async () => {
 });
 check("13B: an inverter moved to the wrong output is caught", /Y0|Y1/.test(swap13b), swap13b.slice(0, 160));
 
+// The decoder is found by what it is, not by being called U1: a student who
+// places an inverter first, or names it U5 as the handout's parts list does,
+// has still drawn the lab.
+for (const [what, rename] of [
+  ["left with an automatic name", () => { window.T.comp("U1").label = "U17"; }],
+  ["named U5, as the handout's list has it", () => { window.T.comp("U1").label = "U5"; }],
+  ["sharing the name U1 with an inverter", () => { window.T.comp("U2A").label = "U1"; }]
+]) {
+  await solvedPlain("e101-13b", "LAB 13B");
+  const named = await page.evaluate(async (src) => {
+    window.T.set(new Function(`return (${src})`)());
+    return (await window.T.check("e101-13b")).failed.join(" | ");
+  }, rename.toString());
+  check(`13B: passes with the 74154 ${what}`, named === "", named.slice(0, 160));
+}
+await solvedPlain("e101-13b", "LAB 13B");
+const a0a3 = await page.evaluate(async () => {
+  window.T.set(() => {
+    window.__spiceLab.store.state.comps.forEach((c) => { if (c.type === "NET" && /^S[0-3]$/.test(c.name)) c.name = "A" + c.name[1]; });
+  });
+  return (await window.T.check("e101-13b")).failed.join(" | ");
+});
+check("13B: select lines named A0–A3, as the handout says, are accepted", a0a3 === "", a0a3.slice(0, 160));
+
 // The multiplexer and decoder simulate as well as draw.
 await solvedPlain("e101-13b", "LAB 13B");
 const demux = await page.evaluate(async () => {
