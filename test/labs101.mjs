@@ -806,6 +806,15 @@ const swap13b = await page.evaluate(async () => {
 });
 check("13B: an inverter moved to the wrong output is caught", /Y0|Y1/.test(swap13b), swap13b.slice(0, 160));
 
+// A wire end snaps to the 20-unit grid, so a pin between grid points cannot
+// be wired at all. The 74154's sixteen outputs were like that. Four parts
+// outside the ELEC 101 labs still are, and are listed here until redrawn.
+const offGrid = await page.evaluate(() => {
+  const P = window.__spiceLab.parts.PARTS;
+  return Object.keys(P).filter((k) => (P[k].pins || []).some(([x, y]) => x % 20 || y % 20)).sort().join(",");
+});
+check("every part's pins are on the grid, bar the four known ones", offGrid === "DFF,REG,SEG7,SIPO", offGrid);
+
 // The decoder is found by what it is, not by being called U1: a student who
 // places an inverter first, or names it U5 as the handout's parts list does,
 // has still drawn the lab.

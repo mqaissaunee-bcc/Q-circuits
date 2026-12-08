@@ -3138,7 +3138,7 @@ const D13B = (() => {
   ];
   const invName = (k) => (k < 6 ? `U2${"ABCDEF"[k]}` : k < 12 ? `U3${"ABCDEF"[k - 6]}` : `U4${"ABCD"[k - 12]}`);
   for (let k = 0; k < 16; k++) {
-    const y = 550 - 20 * k;                          // Yk pin row
+    const y = 560 - 20 * k;                          // Yk pin row
     const top = k >= 8;
     const x = top ? 340 + 60 * (15 - k) : 340 + 60 * k;
     const d = top ? 60 + 20 * (15 - k) : 760 - 20 * k;   // Dk row

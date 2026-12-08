@@ -173,9 +173,11 @@ const S = {
         "M0 -80H20", "M0 -60H20", "M0 -40H20", "M0 -20H20", "M0 0H20", "M0 20H20", "M0 40H20", "M0 60H20",
         "M0 100H20", "M0 120H20", "M0 140H20",
         "M80 -60H100", "M80 -20H84", "M84 -20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M92 -20H100"],
-  DEC: ["M20 -170H80V170H20Z", "M0 -100H20", "M0 -80H20", "M0 -60H20", "M0 -40H20",
+  // The outputs sit on the 20-unit grid like every other pin: a wire end
+  // snaps to that grid, so a pin between grid points can never be wired.
+  DEC: ["M20 -170H80V180H20Z", "M0 -100H20", "M0 -80H20", "M0 -60H20", "M0 -40H20",
         "M0 40H12", "M12 40a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M0 60H12", "M12 60a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
-        ...Array.from({ length: 16 }, (_, k) => `M80 ${150 - 20 * k}h4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M92 ${150 - 20 * k}H100`)],
+        ...Array.from({ length: 16 }, (_, k) => `M80 ${160 - 20 * k}h4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M92 ${160 - 20 * k}H100`)],
   BUSENTRY: ["M0 0L-20 20"],
   DFF: ["M20 -60H80V60H20Z", "M0 -40H20", "M0 0H12", "M12 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M20 -6L28 0L20 6",
         "M0 40H20", "M80 -40H100", "M80 40H100", "M50 -60V-72", "M46 -76a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M50 -80V-88",
@@ -673,15 +675,15 @@ export const PARTS = {
   DEC154: {
     key: "DEC154", name: "74154 decoder", prefix: "U", shape: S.DEC,
     pins: [[0, -40], [0, -60], [0, -80], [0, -100], [0, 60], [0, 40],
-      ...Array.from({ length: 16 }, (_, k) => [100, 150 - 20 * k])],
+      ...Array.from({ length: 16 }, (_, k) => [100, 160 - 20 * k])],
     pinNames: ["A", "B", "C", "D", "Ḡ1", "Ḡ2", ...Array.from({ length: 16 }, (_, k) => `Y${k}`)],
-    box: [-4, -174, 104, 174],
+    box: [-4, -174, 104, 184],
     digital: true, optionalPins: Array.from({ length: 16 }, (_, k) => 6 + k),
     fields: [{ k: "device", label: "Device", def: "74154", options: ["74154"], hint: "4-line to 16-line decoder, active-low outputs" }],
     texts: () => [
       ...["A", "B", "C", "D"].map((t, i) => ({ x: 26, y: -40 - 20 * i, text: t, cls: "pin-name" })),
       { x: 26, y: 60, text: "G̅1", cls: "pin-name" }, { x: 26, y: 40, text: "G̅2", cls: "pin-name" },
-      ...Array.from({ length: 16 }, (_, k) => ({ x: 74, y: 150 - 20 * k, text: `Y${k}`, cls: "pin-name", anchor: "end" }))
+      ...Array.from({ length: 16 }, (_, k) => ({ x: 74, y: 160 - 20 * k, text: `Y${k}`, cls: "pin-name", anchor: "end" }))
     ],
     emit: (c, n) => {
       const s = logicOf;
