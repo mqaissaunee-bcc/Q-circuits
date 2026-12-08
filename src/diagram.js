@@ -54,6 +54,8 @@ export function createDiagramWindow({ onStatus, onToggle }) {
   const docked = () => window.matchMedia("(max-width: 760px)").matches;
 
   let lab = null;
+  // The values an exam picture is drawn with; null for an ordinary lab.
+  let variant = null;
   // Open by default beside the sheet; on a phone it would cover half the
   // screen, so there it waits to be asked for.
   let prefs = { open: !docked(), ...readPrefs() };
@@ -268,7 +270,8 @@ export function createDiagramWindow({ onStatus, onToggle }) {
 
   function load() {
     if (!lab) return;
-    const circuit = diagramFor(lab);
+    const circuit = diagramFor(lab, variant);
+    if (!circuit) return;
     store.loadCircuit({ ...circuit, title: lab.title, notes: [] });
     el.title.textContent = `Reference: ${lab.title}`;
     if (popup && !popup.closed) popup.document.title = `Reference: ${lab.title}`;
@@ -301,8 +304,9 @@ export function createDiagramWindow({ onStatus, onToggle }) {
 
   return {
     /** Point the window at a lab, or at nothing. Opens it if it was left open. */
-    setLab(next) {
+    setLab(next, values = null) {
       lab = next;
+      variant = values;
       if (!lab) {
         if (popped()) putBack();
         win.hidden = true;
@@ -318,6 +322,15 @@ export function createDiagramWindow({ onStatus, onToggle }) {
       } else {
         onToggle?.(false);
       }
+    },
+    /**
+     * The student's values changed (they typed their name): an exam's picture
+     * is drawn with those values, so it is redrawn if it is showing.
+     */
+    setVariant(values) {
+      if (JSON.stringify(values) === JSON.stringify(variant)) return;
+      variant = values;
+      if (lab && (popped() || !win.hidden)) load();
     },
     open, close,
     toggle() { if (win.hidden) open(); else close(); },

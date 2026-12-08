@@ -924,3 +924,19 @@ still pans, Alt-drag is free for the more useful gesture of dragging off a copy.
 Simulation by [ngspice](https://ngspice.sourceforge.io/) via
 [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) (MIT).
 Built for Engineering & Technology, Brookdale Community College.
+
+### An exam with its own picture
+
+An exam item may carry a `diagram`: the finished circuit, in the same form as
+a fix-it item's `circuit`. It is shown in the Reference diagram window, drawn
+with that student's own values, so the exam needs no question paper.
+Placeholders such as `{R1}` are filled in the picture exactly as they are in
+the tasks. An item without a `diagram` shows no picture, as before.
+
+A pack placed in `public/exams/` is deployed with the site and opened with a
+short link: `…/Q-Circuits/?pack=exams/elec101-final.json`. It does not appear
+in the lab list until that link is used.
+
+The tasks, the questions, the picture and any untouched values on a supplied
+sheet all follow the student's name as it is typed, so what is on screen is
+always what the marking will use.

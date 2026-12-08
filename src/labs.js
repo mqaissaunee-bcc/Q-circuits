@@ -3271,9 +3271,15 @@ export const DIAGRAM_CAPTIONS = {
 };
 
 /** The circuit a lab's Reference diagram draws. */
-export function diagramFor(lab) {
+export function diagramFor(lab, variant = null) {
   if (!lab) return null;
-  return DIAGRAMS[lab.id] || lab.diagram || lab.circuit;
+  // An exam's starting sheet is the question, not the answer: a fix-it item
+  // starts from the faulty circuit and a draw-it item from nothing. So an
+  // exam shows a picture only when it carries one of its own.
+  const picture = DIAGRAMS[lab.id] || lab.diagram || (lab.exam ? null : lab.circuit);
+  // An exam's picture is drawn with this student's values, so it is a
+  // function of the variant, like its tasks.
+  return typeof picture === "function" ? picture(variant || variantFor(lab, "")) : picture;
 }
 
 

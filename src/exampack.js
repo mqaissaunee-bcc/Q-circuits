@@ -348,6 +348,9 @@ export function parsePack(source) {
       simulate: item.simulate,
       tasks: (vars) => (item.tasks || []).map((t) => fill(t, vars)),
       circuit: (vars) => startingCircuit(item, vars),
+      // The item's own picture: the finished circuit, drawn with this
+      // student's values, shown in the reference diagram window.
+      ...(item.diagram ? { diagram: (vars) => startingCircuit({ circuit: item.diagram }, vars) } : {}),
       questions: (vars) => (item.questions || []).map((q, k) => ({
         id: q.id || `q${k + 1}`,
         prompt: fill(q.prompt, vars),
@@ -370,6 +373,9 @@ export function parsePack(source) {
     // Try every expression on a sample student, and report all of them: a
     // pack with two typos should not need two goes to fix.
     const sample = variantFor(lab, "Sample Student");
+    if (lab.diagram) {
+      try { lab.diagram(sample); } catch (e) { problems.push(`${where}: the diagram does not work out: ${e.message}`); }
+    }
     (item.checks || []).forEach((c, k) => {
       if (!CHECKS[c.check]) return;                     // already reported
       try {

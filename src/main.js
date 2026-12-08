@@ -893,12 +893,40 @@ function syncTitleBlock() {
 
 Object.entries(TB_INPUTS).forEach(([k, id]) => {
   $(id).addEventListener("input", () => {
+    const before = k === "name" && currentLab?.vary ? variantFor(currentLab, titleBlockState().name) : null;
     titleBlockState()[k] = $(id).value;
+    if (before) followName(currentLab, before, variantFor(currentLab, titleBlockState().name));
     store.save();
     if (currentLab) store.saveLabWork(currentLab.id);
     canvas.render();
   });
 });
+
+/**
+ * An exam's values come from the student's name, and the marking uses the
+ * name as it stands when they submit. So when the name changes while an item
+ * is open, everything that showed the old values has to follow: the tasks,
+ * the questions, the reference diagram, and the parts of a supplied sheet
+ * that still carry the values it started with. Without this a student who
+ * types their name after opening the item works to one set of values and is
+ * marked against another.
+ */
+function followName(lab, was, now) {
+  if (JSON.stringify(was) === JSON.stringify(now)) return;
+  const old = labCircuit(lab, was), fresh = labCircuit(lab, now);
+  (old?.comps || []).forEach((o, i) => {
+    const f = fresh.comps?.[i];
+    if (!f || f.label !== o.label) return;
+    const onSheet = store.state.comps.find((c) => c.label === o.label && c.type === o.type);
+    if (!onSheet) return;
+    Object.keys(f).forEach((key) => {
+      // Only a value the student has not touched is brought up to date.
+      if (f[key] !== o[key] && onSheet[key] === o[key]) onSheet[key] = f[key];
+    });
+  });
+  renderLabPanel(lab);
+  say("Your values are set from your name. Check the tasks: they now show your own numbers.");
+}
 
 $("btnTitleBlock").addEventListener("click", () => {
   const tb = titleBlockState();
@@ -1099,9 +1127,11 @@ function setLab(lab) {
   // onto another lab's sheet (and then saved as that lab's work).
   if (changed) store.forgetHistory();
   store.currentLabId = lab ? lab.id : "";
-  // No reference diagram in an exam: the question paper is the only picture.
-  $("btnDiagram").hidden = !lab || !!lab.exam;
-  diagram.setLab(lab && !lab.exam ? lab : null);
+  // An exam item shows a reference diagram only when it carries its own
+  // picture; otherwise the question paper is the only picture.
+  const pictured = !!lab && (!lab.exam || !!lab.diagram);
+  $("btnDiagram").hidden = !pictured;
+  diagram.setLab(pictured ? lab : null, lab ? variantFor(lab, store.state.titleBlock?.name) : null);
   // A lab opens in the view its parts belong to; free build opens in full.
   setViewMode(lab ? "condensed" : "full", { announce: false });
   if (lab) setPaletteTab(/^e101-1[01]/.test(lab.id) ? "digital" : "analog");
@@ -1443,6 +1473,8 @@ function renderLabPanel(lab) {
 
   $("labSummary").textContent = lab.summary;
   const variant = variantFor(lab, store.state.titleBlock?.name);
+  // An exam's picture carries the student's own values: keep it in step.
+  diagram.setVariant(variant);
   const ol = $("labTasks");
   ol.replaceChildren();
   labTasks(lab, variant).forEach((t) => {

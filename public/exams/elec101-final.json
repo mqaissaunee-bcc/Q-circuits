@@ -1,0 +1,1749 @@
+{
+  "id": "elec101-final",
+  "title": "ELEC 101 · Final Exam (Labs 8–14)",
+  "items": [
+    {
+      "code": "F1",
+      "kind": "draw",
+      "title": "F1 · AC sweep of an RC circuit",
+      "summary": "Draw a series RC circuit with an AC source, sweep it, and read the critical frequency off the Bode plot.",
+      "vary": {
+        "R1": [
+          "1k",
+          "1.5k",
+          "2.2k",
+          "3.3k"
+        ],
+        "C1": [
+          "100n",
+          "220n",
+          "470n",
+          "1u"
+        ]
+      },
+      "tasks": [
+        "Type your name under the sheet before you start. Your values come from it.",
+        "Press Reference diagram above the sheet. It shows the finished circuit with your values, and you can drag it out of the way.",
+        "Draw the circuit in the reference diagram: VS on the left with + up, R1 = {R1} across the top, then C1 = {C1} down to ground. VS has the value DC 0 and an AC magnitude of 1.",
+        "Name the node between VS and R1 A, and the node between R1 and C1 B.",
+        "In Analysis, choose AC sweep: start 1, stop 100k, 201 points per decade.",
+        "Probe B and run it. The plot opens in Magnitude dB.",
+        "Find the critical frequency, where the gain at B has dropped 3 dB from the flat part, and enter it.",
+        "Press Submit exam answer once when you are done."
+      ],
+      "analysis": {
+        "type": "ac",
+        "acStart": "1",
+        "acStop": "100k",
+        "acPts": "101"
+      },
+      "useStudentAnalysis": false,
+      "questions": [
+        {
+          "id": "fc",
+          "prompt": "Critical frequency at B, in Hz",
+          "expect": "1/(2*pi*R1*C1)",
+          "within": "5%",
+          "points": 4
+        }
+      ],
+      "checks": [
+        {
+          "check": "parts",
+          "points": 5,
+          "label": "Every part has the name and value from the diagram",
+          "expect": {
+            "VS": {
+              "type": "V",
+              "dc": 0,
+              "ac": 1
+            },
+            "R1": "{R1} ohms",
+            "C1": "{C1}F"
+          }
+        },
+        {
+          "check": "wiring",
+          "points": 5,
+          "label": "The circuit is wired as the diagram shows",
+          "rows": [
+            [
+              "VS",
+              [
+                "A",
+                0
+              ],
+              true
+            ],
+            [
+              "R1",
+              [
+                "A",
+                "B"
+              ]
+            ],
+            [
+              "C1",
+              [
+                "B",
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "check": "noOpenEnds",
+          "points": 2
+        },
+        {
+          "check": "analysis",
+          "points": 4,
+          "type": "ac",
+          "start": "1",
+          "stop": "100k",
+          "pointsPerDecade": "201"
+        },
+        {
+          "check": "probe",
+          "points": 2,
+          "node": "B"
+        },
+        {
+          "check": "corner",
+          "points": 3,
+          "node": "B",
+          "side": "high",
+          "expect": "1/(2*pi*R1*C1)",
+          "within": "5%",
+          "label": "B rolls off from the corner the parts should give"
+        }
+      ],
+      "diagram": {
+        "comps": [
+          {
+            "type": "V",
+            "x": 160,
+            "y": 160,
+            "rot": 90,
+            "label": "VS",
+            "value": "DC 0",
+            "ac": "1"
+          },
+          {
+            "type": "R",
+            "x": 220,
+            "y": 100,
+            "rot": 0,
+            "label": "R1",
+            "value": "{R1}"
+          },
+          {
+            "type": "C",
+            "x": 340,
+            "y": 160,
+            "rot": 90,
+            "label": "C1",
+            "value": "{C1}",
+            "ic": ""
+          },
+          {
+            "type": "GND",
+            "x": 250,
+            "y": 300,
+            "rot": 0,
+            "label": "GND"
+          },
+          {
+            "type": "NET",
+            "x": 160,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_A",
+            "name": "A"
+          },
+          {
+            "type": "NET",
+            "x": 340,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_B",
+            "name": "B"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 160,
+            "y1": 160,
+            "x2": 160,
+            "y2": 100
+          },
+          {
+            "x1": 160,
+            "y1": 100,
+            "x2": 220,
+            "y2": 100
+          },
+          {
+            "x1": 280,
+            "y1": 100,
+            "x2": 340,
+            "y2": 100
+          },
+          {
+            "x1": 340,
+            "y1": 100,
+            "x2": 340,
+            "y2": 160
+          },
+          {
+            "x1": 340,
+            "y1": 220,
+            "x2": 340,
+            "y2": 280
+          },
+          {
+            "x1": 340,
+            "y1": 280,
+            "x2": 160,
+            "y2": 280
+          },
+          {
+            "x1": 160,
+            "y1": 220,
+            "x2": 160,
+            "y2": 280
+          },
+          {
+            "x1": 250,
+            "y1": 280,
+            "x2": 250,
+            "y2": 300
+          }
+        ]
+      }
+    },
+    {
+      "code": "F2",
+      "kind": "draw",
+      "title": "F2 · Transient run with a pulse input",
+      "summary": "A pulse source into a resistor and capacitor. Watch the capacitor charge during the pulse and read how far it gets.",
+      "vary": {
+        "V2": [
+          "4",
+          "5",
+          "6",
+          "8"
+        ],
+        "R1": [
+          "1k",
+          "2.2k",
+          "4.7k",
+          "10k"
+        ],
+        "C1": [
+          "10n",
+          "22n",
+          "47n"
+        ]
+      },
+      "tasks": [
+        "Type your name under the sheet before you start. Your values come from it.",
+        "Press Reference diagram above the sheet. It shows the finished circuit with your values, and you can drag it out of the way.",
+        "Draw the circuit in the reference diagram: a Pulse source VS on the left with + up, R1 = {R1} across the top, then C1 = {C1} down to ground.",
+        "Set VS in the Selected part panel: V1 0.5, V2 {V2}, TD 10u, TR 1u, TF 1u, PW 100u, PER 400u.",
+        "Name the input node IN (across the source) and the output node OUT (across C1).",
+        "In Analysis, choose Transient: stop time 400u, time step 0.4u.",
+        "Probe IN and OUT, then use Diff probe (X) with + on IN and − on OUT for the voltage across R1.",
+        "Run it. The Measurements table under the plot has each trace's Max. Enter the highest voltage OUT reaches.",
+        "Press Submit exam answer once when you are done."
+      ],
+      "analysis": {
+        "type": "tran",
+        "trStop": "400u",
+        "trStep": "0.4u",
+        "trUic": false
+      },
+      "useStudentAnalysis": false,
+      "questions": [
+        {
+          "id": "vpk",
+          "prompt": "Highest voltage at OUT, in volts",
+          "expect": "0.5+(V2-0.5)*(1-exp(-100u/(R1*C1)))",
+          "within": "3%",
+          "points": 3
+        }
+      ],
+      "checks": [
+        {
+          "check": "parts",
+          "points": 5,
+          "label": "Every part has the name and value from the diagram",
+          "expect": {
+            "VS": {
+              "type": "VPULSE",
+              "fields": {
+                "v1": "0.5",
+                "v2": "{V2}",
+                "td": "10u",
+                "tr": "1u",
+                "tf": "1u",
+                "pw": "100u",
+                "per": "400u"
+              }
+            },
+            "R1": "{R1} ohms",
+            "C1": "{C1}F"
+          }
+        },
+        {
+          "check": "wiring",
+          "points": 4,
+          "label": "The circuit is wired as the diagram shows",
+          "rows": [
+            [
+              "VS",
+              [
+                "IN",
+                0
+              ],
+              true
+            ],
+            [
+              "R1",
+              [
+                "IN",
+                "OUT"
+              ]
+            ],
+            [
+              "C1",
+              [
+                "OUT",
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "check": "noOpenEnds",
+          "points": 2
+        },
+        {
+          "check": "analysis",
+          "points": 4,
+          "type": "tran",
+          "stop": "400u",
+          "step": "0.4u"
+        },
+        {
+          "check": "probe",
+          "points": 1,
+          "node": "IN"
+        },
+        {
+          "check": "probe",
+          "points": 1,
+          "node": "OUT"
+        },
+        {
+          "check": "diffProbe",
+          "points": 2,
+          "plus": "IN",
+          "minus": "OUT"
+        },
+        {
+          "check": "extreme",
+          "points": 3,
+          "node": "OUT",
+          "which": "max",
+          "expect": "0.5+(V2-0.5)*(1-exp(-100u/(R1*C1)))",
+          "within": "3%",
+          "label": "OUT charges as far as the parts and the pulse should take it"
+        }
+      ],
+      "diagram": {
+        "comps": [
+          {
+            "type": "VPULSE",
+            "x": 160,
+            "y": 160,
+            "rot": 90,
+            "label": "VS",
+            "v1": "0.5",
+            "v2": "{V2}",
+            "td": "10u",
+            "tr": "1u",
+            "tf": "1u",
+            "pw": "100u",
+            "per": "400u"
+          },
+          {
+            "type": "R",
+            "x": 220,
+            "y": 100,
+            "rot": 0,
+            "label": "R1",
+            "value": "{R1}"
+          },
+          {
+            "type": "C",
+            "x": 340,
+            "y": 160,
+            "rot": 90,
+            "label": "C1",
+            "value": "{C1}",
+            "ic": ""
+          },
+          {
+            "type": "GND",
+            "x": 250,
+            "y": 300,
+            "rot": 0,
+            "label": "GND"
+          },
+          {
+            "type": "NET",
+            "x": 160,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_IN",
+            "name": "IN"
+          },
+          {
+            "type": "NET",
+            "x": 340,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_OUT",
+            "name": "OUT"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 160,
+            "y1": 160,
+            "x2": 160,
+            "y2": 100
+          },
+          {
+            "x1": 160,
+            "y1": 100,
+            "x2": 220,
+            "y2": 100
+          },
+          {
+            "x1": 280,
+            "y1": 100,
+            "x2": 340,
+            "y2": 100
+          },
+          {
+            "x1": 340,
+            "y1": 100,
+            "x2": 340,
+            "y2": 160
+          },
+          {
+            "x1": 340,
+            "y1": 220,
+            "x2": 340,
+            "y2": 280
+          },
+          {
+            "x1": 340,
+            "y1": 280,
+            "x2": 160,
+            "y2": 280
+          },
+          {
+            "x1": 160,
+            "y1": 220,
+            "x2": 160,
+            "y2": 280
+          },
+          {
+            "x1": 250,
+            "y1": 280,
+            "x2": 250,
+            "y2": 300
+          }
+        ]
+      }
+    },
+    {
+      "code": "F3",
+      "kind": "draw",
+      "title": "F3 · A logic gate and an inverter",
+      "summary": "One two-input gate driven by two digital clocks, followed by an inverter. Read the truth table off the logic lanes.",
+      "vary": {
+        "DEV": [
+          "7400",
+          "7402",
+          "7408",
+          "7432",
+          "7486"
+        ]
+      },
+      "tasks": [
+        "Type your name under the sheet before you start. Your values come from it.",
+        "Press Reference diagram above the sheet. It shows the finished circuit with your values, and you can drag it out of the way.",
+        "Place a 2-input gate (Gate), set its Device to {DEV}, and name it U1A. Place an Inverter (NOT, 7404) to its right and name it U2A.",
+        "Place two DigClock sources on the left. DSTM1: OFFTIME .2m, ONTIME .2m. DSTM2: OFFTIME .1m, ONTIME .1m. Leave DELAY 0, STARTVAL 0 and OPPVAL 1 on both.",
+        "Wire DSTM1 to U1A's top input and DSTM2 to its bottom input. Wire U1A's output to U2A's input, and run a short wire from U2A's output.",
+        "Net aliases: A on the DSTM1 wire, B on the DSTM2 wire, Y between the gate and the inverter, and Q at the end of the output wire.",
+        "In Analysis, choose Transient: stop time .5m, time step 1u.",
+        "Probe A, then B, then Y, then Q, in that order. Run it, and enter Q (0 or 1) for the input combinations asked below.",
+        "Press Submit exam answer once when you are done."
+      ],
+      "analysis": {
+        "type": "tran",
+        "trStop": "0.5m",
+        "trStep": "1u",
+        "trUic": false
+      },
+      "useStudentAnalysis": false,
+      "questions": [
+        {
+          "id": "q00",
+          "prompt": "Q when A = 0 and B = 0 (enter 0 or 1)",
+          "expect": "1-(max(0,1-abs(DEV-7400))+max(0,1-abs(DEV-7402)))",
+          "within": "0.1",
+          "points": 1
+        },
+        {
+          "id": "q01",
+          "prompt": "Q when A = 0 and B = 1 (enter 0 or 1)",
+          "expect": "1-(max(0,1-abs(DEV-7400))+max(0,1-abs(DEV-7432))+max(0,1-abs(DEV-7486)))",
+          "within": "0.1",
+          "points": 1
+        },
+        {
+          "id": "q11",
+          "prompt": "Q when A = 1 and B = 1 (enter 0 or 1)",
+          "expect": "1-(max(0,1-abs(DEV-7408))+max(0,1-abs(DEV-7432)))",
+          "within": "0.1",
+          "points": 1
+        }
+      ],
+      "checks": [
+        {
+          "check": "parts",
+          "points": 5,
+          "label": "Every part has the part number and settings from the diagram",
+          "expect": {
+            "U1A": {
+              "type": "GATE2",
+              "fields": {
+                "device": "{DEV}"
+              }
+            },
+            "U2A": {
+              "type": "INV"
+            },
+            "DSTM1": {
+              "type": "DCLK",
+              "fields": {
+                "offtime": ".2m",
+                "ontime": ".2m",
+                "delay": "0",
+                "startval": "0",
+                "oppval": "1"
+              }
+            },
+            "DSTM2": {
+              "type": "DCLK",
+              "fields": {
+                "offtime": ".1m",
+                "ontime": ".1m",
+                "delay": "0",
+                "startval": "0",
+                "oppval": "1"
+              }
+            }
+          }
+        },
+        {
+          "check": "wiring",
+          "points": 2,
+          "label": "Each clock drives its own named node",
+          "rows": [
+            [
+              "DSTM1",
+              [
+                "A"
+              ],
+              true
+            ],
+            [
+              "DSTM2",
+              [
+                "B"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "check": "gate",
+          "points": 3,
+          "part": "U1A",
+          "inputs": [
+            "A",
+            "B"
+          ],
+          "output": "Y"
+        },
+        {
+          "check": "gate",
+          "points": 3,
+          "part": "U2A",
+          "inputs": [
+            "Y"
+          ],
+          "output": "Q"
+        },
+        {
+          "check": "analysis",
+          "points": 3,
+          "type": "tran",
+          "stop": "0.5m",
+          "step": "1u"
+        },
+        {
+          "check": "probeOrder",
+          "points": 3,
+          "nodes": [
+            "A",
+            "B",
+            "Y",
+            "Q"
+          ]
+        },
+        {
+          "check": "valueAt",
+          "points": 1,
+          "node": "Q",
+          "at": "50u",
+          "expect": "5*(1-(max(0,1-abs(DEV-7400))+max(0,1-abs(DEV-7402))))",
+          "within": "1",
+          "label": "Q is right while A = 0 and B = 0"
+        },
+        {
+          "check": "valueAt",
+          "points": 1,
+          "node": "Q",
+          "at": "150u",
+          "expect": "5*(1-(max(0,1-abs(DEV-7400))+max(0,1-abs(DEV-7432))+max(0,1-abs(DEV-7486))))",
+          "within": "1",
+          "label": "Q is right while A = 0 and B = 1"
+        },
+        {
+          "check": "valueAt",
+          "points": 1,
+          "node": "Q",
+          "at": "350u",
+          "expect": "5*(1-(max(0,1-abs(DEV-7408))+max(0,1-abs(DEV-7432))))",
+          "within": "1",
+          "label": "Q is right while A = 1 and B = 1"
+        }
+      ],
+      "diagram": {
+        "comps": [
+          {
+            "type": "GATE2",
+            "x": 300,
+            "y": 200,
+            "rot": 0,
+            "label": "U1A",
+            "device": "{DEV}"
+          },
+          {
+            "type": "DCLK",
+            "x": 200,
+            "y": 120,
+            "rot": 0,
+            "label": "DSTM1",
+            "offtime": ".2m",
+            "ontime": ".2m",
+            "delay": "0",
+            "startval": "0",
+            "oppval": "1"
+          },
+          {
+            "type": "DCLK",
+            "x": 200,
+            "y": 280,
+            "rot": 0,
+            "label": "DSTM2",
+            "offtime": ".1m",
+            "ontime": ".1m",
+            "delay": "0",
+            "startval": "0",
+            "oppval": "1"
+          },
+          {
+            "type": "NET",
+            "x": 240,
+            "y": 120,
+            "rot": 0,
+            "label": "NET_A",
+            "name": "A"
+          },
+          {
+            "type": "NET",
+            "x": 240,
+            "y": 280,
+            "rot": 0,
+            "label": "NET_B",
+            "name": "B"
+          },
+          {
+            "type": "INV",
+            "x": 500,
+            "y": 200,
+            "rot": 0,
+            "label": "U2A",
+            "device": "7404"
+          },
+          {
+            "type": "NET",
+            "x": 460,
+            "y": 200,
+            "rot": 0,
+            "label": "NET_Y",
+            "name": "Y"
+          },
+          {
+            "type": "NET",
+            "x": 660,
+            "y": 200,
+            "rot": 0,
+            "label": "NET_Q",
+            "name": "Q"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 200,
+            "y1": 120,
+            "x2": 260,
+            "y2": 120
+          },
+          {
+            "x1": 260,
+            "y1": 120,
+            "x2": 260,
+            "y2": 180
+          },
+          {
+            "x1": 260,
+            "y1": 180,
+            "x2": 300,
+            "y2": 180
+          },
+          {
+            "x1": 200,
+            "y1": 280,
+            "x2": 260,
+            "y2": 280
+          },
+          {
+            "x1": 260,
+            "y1": 280,
+            "x2": 260,
+            "y2": 220
+          },
+          {
+            "x1": 260,
+            "y1": 220,
+            "x2": 300,
+            "y2": 220
+          },
+          {
+            "x1": 380,
+            "y1": 200,
+            "x2": 500,
+            "y2": 200
+          },
+          {
+            "x1": 580,
+            "y1": 200,
+            "x2": 660,
+            "y2": 200
+          }
+        ]
+      }
+    },
+    {
+      "code": "F4",
+      "kind": "draw",
+      "title": "F4 · Two-bit synchronous counter",
+      "summary": "Two JK flip-flops on one clock. The first toggles on every falling clock edge; the second toggles only when the first is at 1.",
+      "vary": {
+        "TQ1": [
+          "1.5m",
+          "3.5m",
+          "5.5m"
+        ],
+        "TQ2": [
+          "9.5m",
+          "11.5m",
+          "13.5m"
+        ]
+      },
+      "tasks": [
+        "Type your name under the sheet before you start. Your values come from it.",
+        "Press Reference diagram above the sheet. It shows the finished circuit with your values, and you can drag it out of the way.",
+        "Place two JK flip-flops (7473), U1A on the left and U1B on the right.",
+        "Place a $D_HI (logic 1) and wire it to U1A's J and K, and to the CLR of both flip-flops.",
+        "Place a DigClock, DSTM1: OFFTIME 1m, ONTIME 1m, STARTVAL 1, OPPVAL 0. Name its wire Clock and run it to both CLK inputs. Where it crosses another wire there must be no dot.",
+        "Name U1A's Q output Q0 and wire it to U1B's J and K. Name U1B's Q output Q1. Leave both Q̄ outputs open.",
+        "In Analysis, choose Transient: stop time 16m, time step 0.1m, and set Initialize flip-flops to 0.",
+        "Probe Clock, then Q1, then Q0, in that order, and run it. Read Q1 Q0 as a two-bit binary number: that is the count.",
+        "Enter the count at {TQ1}s and at {TQ2}s, and the frequency of Q1.",
+        "Press Submit exam answer once when you are done."
+      ],
+      "analysis": {
+        "type": "tran",
+        "trStop": "16m",
+        "trStep": "0.02m",
+        "trUic": false,
+        "ffInit": "0"
+      },
+      "useStudentAnalysis": false,
+      "questions": [
+        {
+          "id": "c1",
+          "prompt": "The count (Q1 Q0 as a decimal number) at {TQ1}s",
+          "expect": "(TQ1/1m+0.5)/2",
+          "within": "0.1",
+          "points": 1
+        },
+        {
+          "id": "c2",
+          "prompt": "The count at {TQ2}s",
+          "expect": "(TQ2/1m+0.5)/2-4",
+          "within": "0.1",
+          "points": 1
+        },
+        {
+          "id": "fq1",
+          "prompt": "Frequency of Q1, in Hz",
+          "expect": "1/(8*1m)",
+          "within": "3%",
+          "points": 1
+        }
+      ],
+      "checks": [
+        {
+          "check": "parts",
+          "points": 5,
+          "label": "Every part has the part number and settings from the diagram",
+          "expect": {
+            "U1A": {
+              "type": "JKFF"
+            },
+            "U1B": {
+              "type": "JKFF"
+            },
+            "DSTM1": {
+              "type": "DCLK",
+              "fields": {
+                "offtime": "1m",
+                "ontime": "1m",
+                "delay": "0",
+                "startval": "1",
+                "oppval": "0"
+              }
+            }
+          }
+        },
+        {
+          "check": "wiring",
+          "points": 1,
+          "label": "The clock drives the Clock node",
+          "rows": [
+            [
+              "DSTM1",
+              [
+                "Clock"
+              ],
+              true
+            ]
+          ]
+        },
+        {
+          "check": "pins",
+          "points": 4,
+          "part": "U1A",
+          "label": "U1A: J, K and CLR high, clocked, output Q0",
+          "expect": {
+            "0": "dig_rail",
+            "1": "Clock",
+            "2": "dig_rail",
+            "3": "dig_rail",
+            "4": "Q0"
+          }
+        },
+        {
+          "check": "pins",
+          "points": 4,
+          "part": "U1B",
+          "label": "U1B: J and K from Q0, CLR high, clocked, output Q1",
+          "expect": {
+            "0": "Q0",
+            "1": "Clock",
+            "2": "Q0",
+            "3": "dig_rail",
+            "4": "Q1"
+          }
+        },
+        {
+          "check": "analysis",
+          "points": 3,
+          "type": "tran",
+          "stop": "16m",
+          "step": "0.1m"
+        },
+        {
+          "check": "probeOrder",
+          "points": 3,
+          "nodes": [
+            "Clock",
+            "Q1",
+            "Q0"
+          ]
+        },
+        {
+          "check": "valueAt",
+          "points": 1,
+          "node": "Q0",
+          "at": "1.5m",
+          "expect": "5",
+          "within": "1",
+          "label": "Q0 goes to 1 on the first falling clock edge"
+        },
+        {
+          "check": "valueAt",
+          "points": 1,
+          "node": "Q1",
+          "at": "3.5m",
+          "expect": "5",
+          "within": "1",
+          "label": "Q1 goes to 1 on the second falling clock edge"
+        }
+      ],
+      "diagram": {
+        "comps": [
+          {
+            "type": "JKFF",
+            "x": 200,
+            "y": 240,
+            "rot": 0,
+            "label": "U1A",
+            "device": "7473"
+          },
+          {
+            "type": "JKFF",
+            "x": 440,
+            "y": 240,
+            "rot": 0,
+            "label": "U1B",
+            "device": "7473"
+          },
+          {
+            "type": "DHI",
+            "x": 140,
+            "y": 200,
+            "rot": 0,
+            "label": "HI1"
+          },
+          {
+            "type": "DCLK",
+            "x": 120,
+            "y": 420,
+            "rot": 0,
+            "label": "DSTM1",
+            "offtime": "1m",
+            "ontime": "1m",
+            "delay": "0",
+            "startval": "1",
+            "oppval": "0"
+          },
+          {
+            "type": "NET",
+            "x": 140,
+            "y": 420,
+            "rot": 0,
+            "label": "NET_Clock",
+            "name": "Clock"
+          },
+          {
+            "type": "NET",
+            "x": 300,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_Q0",
+            "name": "Q0"
+          },
+          {
+            "type": "NET",
+            "x": 560,
+            "y": 100,
+            "rot": 0,
+            "label": "NET_Q1",
+            "name": "Q1"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 140,
+            "y1": 200,
+            "x2": 200,
+            "y2": 200
+          },
+          {
+            "x1": 160,
+            "y1": 200,
+            "x2": 160,
+            "y2": 280
+          },
+          {
+            "x1": 160,
+            "y1": 280,
+            "x2": 200,
+            "y2": 280
+          },
+          {
+            "x1": 160,
+            "y1": 280,
+            "x2": 160,
+            "y2": 360
+          },
+          {
+            "x1": 160,
+            "y1": 360,
+            "x2": 480,
+            "y2": 360
+          },
+          {
+            "x1": 240,
+            "y1": 320,
+            "x2": 240,
+            "y2": 360
+          },
+          {
+            "x1": 480,
+            "y1": 320,
+            "x2": 480,
+            "y2": 360
+          },
+          {
+            "x1": 120,
+            "y1": 420,
+            "x2": 420,
+            "y2": 420
+          },
+          {
+            "x1": 180,
+            "y1": 420,
+            "x2": 180,
+            "y2": 240
+          },
+          {
+            "x1": 180,
+            "y1": 240,
+            "x2": 200,
+            "y2": 240
+          },
+          {
+            "x1": 420,
+            "y1": 420,
+            "x2": 420,
+            "y2": 240
+          },
+          {
+            "x1": 420,
+            "y1": 240,
+            "x2": 440,
+            "y2": 240
+          },
+          {
+            "x1": 280,
+            "y1": 200,
+            "x2": 440,
+            "y2": 200
+          },
+          {
+            "x1": 300,
+            "y1": 100,
+            "x2": 300,
+            "y2": 200
+          },
+          {
+            "x1": 400,
+            "y1": 200,
+            "x2": 400,
+            "y2": 280
+          },
+          {
+            "x1": 400,
+            "y1": 280,
+            "x2": 440,
+            "y2": 280
+          },
+          {
+            "x1": 520,
+            "y1": 200,
+            "x2": 560,
+            "y2": 200
+          },
+          {
+            "x1": 560,
+            "y1": 100,
+            "x2": 560,
+            "y2": 200
+          }
+        ]
+      }
+    },
+    {
+      "code": "F5",
+      "kind": "fix",
+      "title": "F5 · Extra credit: find and fix the errors, op-amp amplifier",
+      "summary": "Extra credit, up to 10 marks on top of F1 to F4. An inverting LM324 amplifier drawn with three mistakes. Correct them so it matches the reference diagram, then sweep it and read its gain.",
+      "vary": {
+        "R1": [
+          "1k",
+          "2.2k"
+        ],
+        "RF": [
+          "10k",
+          "22k",
+          "47k",
+          "100k"
+        ]
+      },
+      "tasks": [
+        "Type your name under the sheet before you start. Your values come from it.",
+        "Press Reference diagram above the sheet. It shows the finished circuit with your values, and you can drag it out of the way.",
+        "The reference diagram shows the correct circuit, an inverting amplifier: VS (DC 0, AC 1) drives the LM324's inverting input through R1 = {R1}; RF = {RF} runs from that input to the output, OUT; RCM = 1k runs from the non-inverting input to ground. The op-amp's V+ is on VCC and its V− is on VEE.",
+        "Three things on this sheet are wrong. Compare every value, every connection and every label against the reference diagram, and fix all three.",
+        "In Analysis, choose AC sweep: start 100, stop 100MEG, 101 points per decade.",
+        "Probe OUT and run it. Enter the mid-band gain in dB, read from the flat part of the plot.",
+        "Press Submit exam answer once when you are done."
+      ],
+      "analysis": {
+        "type": "ac",
+        "acStart": "100",
+        "acStop": "100meg",
+        "acPts": "50"
+      },
+      "useStudentAnalysis": false,
+      "circuit": {
+        "comps": [
+          {
+            "type": "V",
+            "x": 60,
+            "y": 140,
+            "rot": 90,
+            "label": "VS1",
+            "value": "DC 18",
+            "ac": ""
+          },
+          {
+            "type": "V",
+            "x": 60,
+            "y": 200,
+            "rot": 90,
+            "label": "VS2",
+            "value": "DC 18",
+            "ac": ""
+          },
+          {
+            "type": "PWR",
+            "x": 60,
+            "y": 120,
+            "rot": 0,
+            "label": "PWR_VCC_60_120",
+            "name": "VCC"
+          },
+          {
+            "type": "PWR",
+            "x": 60,
+            "y": 280,
+            "rot": 180,
+            "label": "PWR_VEE_60_280",
+            "name": "VEE"
+          },
+          {
+            "type": "GND",
+            "x": 100,
+            "y": 200,
+            "rot": 270,
+            "label": "GND"
+          },
+          {
+            "type": "OPAMP5",
+            "x": 380,
+            "y": 260,
+            "rot": 0,
+            "label": "U1A",
+            "model": "LM324",
+            "gain": "100k",
+            "gbw": "1meg",
+            "headroom": "1.5"
+          },
+          {
+            "type": "PWR",
+            "x": 420,
+            "y": 200,
+            "rot": 0,
+            "label": "PWR_VCC_420_200",
+            "name": "VCC"
+          },
+          {
+            "type": "PWR",
+            "x": 420,
+            "y": 320,
+            "rot": 180,
+            "label": "PWR_VEE_420_320",
+            "name": "VEE"
+          },
+          {
+            "type": "V",
+            "x": 180,
+            "y": 300,
+            "rot": 90,
+            "label": "VS",
+            "value": "DC 0",
+            "ac": "1"
+          },
+          {
+            "type": "GND",
+            "x": 180,
+            "y": 380,
+            "rot": 0,
+            "label": "GND"
+          },
+          {
+            "type": "R",
+            "x": 240,
+            "y": 120,
+            "rot": 0,
+            "label": "R1",
+            "value": "{R1}"
+          },
+          {
+            "type": "R",
+            "x": 400,
+            "y": 120,
+            "rot": 0,
+            "label": "RF",
+            "value": "100"
+          },
+          {
+            "type": "R",
+            "x": 340,
+            "y": 320,
+            "rot": 90,
+            "label": "RCM",
+            "value": "1k"
+          },
+          {
+            "type": "NET",
+            "x": 340,
+            "y": 120,
+            "rot": 0,
+            "label": "NET_OUT",
+            "name": "OUT"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 60,
+            "y1": 120,
+            "x2": 60,
+            "y2": 140
+          },
+          {
+            "x1": 60,
+            "y1": 260,
+            "x2": 60,
+            "y2": 280
+          },
+          {
+            "x1": 60,
+            "y1": 200,
+            "x2": 100,
+            "y2": 200
+          },
+          {
+            "x1": 420,
+            "y1": 200,
+            "x2": 420,
+            "y2": 220
+          },
+          {
+            "x1": 420,
+            "y1": 300,
+            "x2": 420,
+            "y2": 320
+          },
+          {
+            "x1": 340,
+            "y1": 120,
+            "x2": 340,
+            "y2": 240
+          },
+          {
+            "x1": 340,
+            "y1": 240,
+            "x2": 380,
+            "y2": 240
+          },
+          {
+            "x1": 460,
+            "y1": 260,
+            "x2": 520,
+            "y2": 260
+          },
+          {
+            "x1": 520,
+            "y1": 260,
+            "x2": 520,
+            "y2": 120
+          },
+          {
+            "x1": 180,
+            "y1": 360,
+            "x2": 180,
+            "y2": 380
+          },
+          {
+            "x1": 180,
+            "y1": 300,
+            "x2": 180,
+            "y2": 120
+          },
+          {
+            "x1": 180,
+            "y1": 120,
+            "x2": 240,
+            "y2": 120
+          },
+          {
+            "x1": 300,
+            "y1": 120,
+            "x2": 400,
+            "y2": 120
+          },
+          {
+            "x1": 460,
+            "y1": 120,
+            "x2": 520,
+            "y2": 120
+          },
+          {
+            "x1": 380,
+            "y1": 280,
+            "x2": 340,
+            "y2": 280
+          },
+          {
+            "x1": 340,
+            "y1": 280,
+            "x2": 340,
+            "y2": 320
+          },
+          {
+            "x1": 340,
+            "y1": 380,
+            "x2": 340,
+            "y2": 400
+          }
+        ],
+        "seq": {
+          "R": 3,
+          "V": 3,
+          "U": 1
+        }
+      },
+      "questions": [
+        {
+          "id": "gain",
+          "prompt": "Mid-band gain at OUT, in dB",
+          "expect": "20*log(RF/R1)",
+          "within": "0.4",
+          "points": 1
+        }
+      ],
+      "checks": [
+        {
+          "check": "parts",
+          "points": 2,
+          "label": "Every part has the name, value and model from the diagram",
+          "expect": {
+            "VS1": {
+              "type": "V",
+              "dc": 18
+            },
+            "VS2": {
+              "type": "V",
+              "dc": 18
+            },
+            "VS": {
+              "type": "V",
+              "dc": 0,
+              "ac": 1
+            },
+            "R1": "{R1} ohms",
+            "RF": "{RF} ohms",
+            "RCM": "1k",
+            "U1A": {
+              "type": "OPAMP5",
+              "model": "LM324"
+            }
+          }
+        },
+        {
+          "check": "wiring",
+          "points": 2,
+          "label": "The circuit is wired as the diagram shows",
+          "rows": [
+            [
+              "VS1",
+              [
+                "VCC",
+                0
+              ],
+              true
+            ],
+            [
+              "VS2",
+              [
+                0,
+                "VEE"
+              ],
+              true
+            ],
+            [
+              "R1",
+              [
+                [
+                  "VS",
+                  0
+                ],
+                [
+                  "U1A",
+                  0
+                ]
+              ]
+            ],
+            [
+              "VS",
+              [
+                {
+                  "other": "R1",
+                  "from": [
+                    "U1A",
+                    0
+                  ]
+                },
+                0
+              ],
+              true
+            ],
+            [
+              "RF",
+              [
+                [
+                  "U1A",
+                  0
+                ],
+                "OUT"
+              ]
+            ],
+            [
+              "RCM",
+              [
+                [
+                  "U1A",
+                  1
+                ],
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "check": "pins",
+          "points": 1,
+          "part": "U1A",
+          "label": "U1A's output is OUT, V+ is on VCC and V− is on VEE",
+          "expect": {
+            "2": "OUT",
+            "3": "VCC",
+            "4": "VEE"
+          }
+        },
+        {
+          "check": "noOpenEnds",
+          "points": 1
+        },
+        {
+          "check": "analysis",
+          "points": 1,
+          "type": "ac",
+          "start": "100",
+          "stop": "100meg",
+          "pointsPerDecade": "101"
+        },
+        {
+          "check": "probe",
+          "points": 1,
+          "node": "OUT"
+        },
+        {
+          "check": "gain",
+          "points": 1,
+          "node": "OUT",
+          "expect": "20*log(RF/R1)",
+          "within": "0.5",
+          "label": "OUT has the gain the two resistors should give"
+        }
+      ],
+      "diagram": {
+        "comps": [
+          {
+            "type": "V",
+            "x": 60,
+            "y": 140,
+            "rot": 90,
+            "label": "VS1",
+            "value": "DC 18",
+            "ac": ""
+          },
+          {
+            "type": "V",
+            "x": 60,
+            "y": 200,
+            "rot": 90,
+            "label": "VS2",
+            "value": "DC 18",
+            "ac": ""
+          },
+          {
+            "type": "PWR",
+            "x": 60,
+            "y": 120,
+            "rot": 0,
+            "label": "PWR_VCC_60_120",
+            "name": "VCC"
+          },
+          {
+            "type": "PWR",
+            "x": 60,
+            "y": 280,
+            "rot": 180,
+            "label": "PWR_VEE_60_280",
+            "name": "VEE"
+          },
+          {
+            "type": "GND",
+            "x": 100,
+            "y": 200,
+            "rot": 270,
+            "label": "GND"
+          },
+          {
+            "type": "OPAMP5",
+            "x": 380,
+            "y": 260,
+            "rot": 0,
+            "label": "U1A",
+            "model": "LM324",
+            "gain": "100k",
+            "gbw": "1meg",
+            "headroom": "1.5"
+          },
+          {
+            "type": "PWR",
+            "x": 420,
+            "y": 200,
+            "rot": 0,
+            "label": "PWR_VCC_420_200",
+            "name": "VCC"
+          },
+          {
+            "type": "PWR",
+            "x": 420,
+            "y": 320,
+            "rot": 180,
+            "label": "PWR_VEE_420_320",
+            "name": "VEE"
+          },
+          {
+            "type": "V",
+            "x": 180,
+            "y": 300,
+            "rot": 90,
+            "label": "VS",
+            "value": "DC 0",
+            "ac": "1"
+          },
+          {
+            "type": "GND",
+            "x": 180,
+            "y": 380,
+            "rot": 0,
+            "label": "GND"
+          },
+          {
+            "type": "R",
+            "x": 240,
+            "y": 120,
+            "rot": 0,
+            "label": "R1",
+            "value": "{R1}"
+          },
+          {
+            "type": "R",
+            "x": 400,
+            "y": 120,
+            "rot": 0,
+            "label": "RF",
+            "value": "{RF}"
+          },
+          {
+            "type": "R",
+            "x": 340,
+            "y": 320,
+            "rot": 90,
+            "label": "RCM",
+            "value": "1k"
+          },
+          {
+            "type": "NET",
+            "x": 560,
+            "y": 120,
+            "rot": 0,
+            "label": "NET_OUT",
+            "name": "OUT"
+          },
+          {
+            "type": "GND",
+            "x": 340,
+            "y": 400,
+            "rot": 0,
+            "label": "GND"
+          }
+        ],
+        "wires": [
+          {
+            "x1": 60,
+            "y1": 120,
+            "x2": 60,
+            "y2": 140
+          },
+          {
+            "x1": 60,
+            "y1": 260,
+            "x2": 60,
+            "y2": 280
+          },
+          {
+            "x1": 60,
+            "y1": 200,
+            "x2": 100,
+            "y2": 200
+          },
+          {
+            "x1": 420,
+            "y1": 200,
+            "x2": 420,
+            "y2": 220
+          },
+          {
+            "x1": 420,
+            "y1": 300,
+            "x2": 420,
+            "y2": 320
+          },
+          {
+            "x1": 340,
+            "y1": 120,
+            "x2": 340,
+            "y2": 240
+          },
+          {
+            "x1": 340,
+            "y1": 240,
+            "x2": 380,
+            "y2": 240
+          },
+          {
+            "x1": 460,
+            "y1": 260,
+            "x2": 520,
+            "y2": 260
+          },
+          {
+            "x1": 520,
+            "y1": 260,
+            "x2": 520,
+            "y2": 120
+          },
+          {
+            "x1": 180,
+            "y1": 360,
+            "x2": 180,
+            "y2": 380
+          },
+          {
+            "x1": 180,
+            "y1": 300,
+            "x2": 180,
+            "y2": 120
+          },
+          {
+            "x1": 180,
+            "y1": 120,
+            "x2": 240,
+            "y2": 120
+          },
+          {
+            "x1": 300,
+            "y1": 120,
+            "x2": 400,
+            "y2": 120
+          },
+          {
+            "x1": 460,
+            "y1": 120,
+            "x2": 560,
+            "y2": 120
+          },
+          {
+            "x1": 380,
+            "y1": 280,
+            "x2": 340,
+            "y2": 280
+          },
+          {
+            "x1": 340,
+            "y1": 280,
+            "x2": 340,
+            "y2": 320
+          },
+          {
+            "x1": 340,
+            "y1": 380,
+            "x2": 340,
+            "y2": 400
+          }
+        ]
+      }
+    }
+  ]
+}
